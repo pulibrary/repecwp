@@ -10,6 +10,12 @@ RSpec.describe "pul-assets/_menu", type: :view, js: true do
     expect(rendered).to include('RDF Files')
     expect(rendered).to include('Login')
   end
+
+  it 'links the RDF Files menu to the archive and series rdf endpoints' do
+    render
+    expect(rendered).to include("{name: 'Archive Description', href: '/priarch.rdf'}")
+    expect(rendered).to include("{name: 'Series Listings', href: '/priseri.rdf'}")
+  end
   it 'can try to log in and see notification flash' do
     visit '/'
     page.click_link('Login')
