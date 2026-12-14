@@ -6,6 +6,7 @@
 -- on that same prefix.
 --
 -- Run with: psql -d <database> -f db/add_file_name_to_schema_migrations.sql
+-- Run in the Rails console with: ActiveRecord::Base.connection.execute(File.read('add_file_name_to_schema_migrations.sql'))
 
 ALTER TABLE schema_migrations ADD COLUMN IF NOT EXISTS filename varchar;
 
